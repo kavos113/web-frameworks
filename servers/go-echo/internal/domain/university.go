@@ -1,7 +1,8 @@
 package domain
 
 type Room struct {
-	Name string
+	Building string
+	Name     string
 }
 
 type Department struct {
