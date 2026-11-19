@@ -1,6 +1,6 @@
 module github.com/kavos113/web-frameworks/go-echo
 
-go 1.25.1
+go 1.27.4
 
 tool github.com/oapi-codegen/oapi-codegen/v2/cmd/oapi-codegen
 
