@@ -1,0 +1,66 @@
+syntax = "proto3";
+
+import "google/type/date.proto";
+
+message Book {
+  string id = 1;
+  string isbn = 2;
+  string title = 3;
+  repeated string creators = 4;
+  string publisher = 5;
+  google.type.Date published_date = 6;
+  int32 pages = 7;
+  string language = 8;
+  string abstract = 9;
+}
+
+message Holding {
+  message RequestID {
+    int32 ndc_high = 1;
+    int32 ndc_low = 2;
+    string capital = 3;
+  }
+
+  string id = 1;
+  string book_id = 2;
+  RequestID request_id = 3;
+  string location = 4;
+}
+
+message Loan {
+  enum Status {
+    LOAN_STATUS_FREE = 0;
+    LOAN_STATUS_LENDING = 1;
+    LOAN_STATUS_RETURNED = 2;
+  }
+
+  string holding_id = 1;
+  string user_id = 2
+  Status status = 3;
+  google.type.Date checkout_date = 4;
+  google.type.Date due_date = 5;
+  int32 renew_count = 6;
+  string lend_location = 7;
+}
+
+message Reservation {
+  enum Status {
+    RESERVATION_STATUS_WAITING = 1;
+    RESERVATION_STATUS_LENT = 2;
+    RESERVATION_STATUS_CANCELLED = 3;
+  }
+
+  string holding_id = 1;
+  string user_id = 2;
+  Status status = 3;
+  google.type.Date reserve_date = 4;
+}
+
+message User {
+  string id = 1;
+  string name = 2;
+  string email = 3;
+  string password = 4;
+  boolean is_admin = 5;
+  int32 remind_before_days = 6;
+}
