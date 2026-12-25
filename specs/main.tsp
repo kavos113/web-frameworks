@@ -84,3 +84,20 @@ model Loan {
   renew_count: int32;
   lend_location: string;
 }
+
+model Reservation {
+  holding_id: string;
+  user_id: string;
+  status: "waiting" | "lent" | "cancelled";
+  reserved_at: plainTime;
+}
+
+model User {
+  id: string;
+  name: string;
+  email: string;
+  password: string;
+  is_admin: boolean;
+  remind_before_days: int32;
+}
+
